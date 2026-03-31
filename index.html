@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watermark Remover - Clean and Modern AI Watermark Removal</title>
+  <meta
+    name="description"
+    content="Watermark Remover helps you clean up images with fast, simple, and modern AI watermark removal online."
+  />
+  <style>
+    :root {
+      --bg: #0a1020;
+      --bg-soft: rgba(255, 255, 255, 0.06);
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fb;
+      --muted: #b8c1d9;
+      --primary: #7c9cff;
+      --primary-strong: #5d7df5;
+      --accent: #65d7c7;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124, 156, 255, 0.20), transparent 32%),
+        radial-gradient(circle at right center, rgba(101, 215, 199, 0.16), transparent 28%),
+        linear-gradient(135deg, #0a1020 0%, #11192f 55%, #0b1221 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 16, 32, 0.58);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(93, 125, 245, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(93, 125, 245, 0.48);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+    }
+
+    .hero {
+      padding: 84px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(124, 156, 255, 0.12);
+      border: 1px solid rgba(124, 156, 255, 0.25);
+      color: #dce5ff;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 700px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -18% -35% auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(101, 215, 199, 0.24), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .hero-card li + li {
+      margin-top: 10px;
+    }
+
+    .section {
+      padding: 26px 0 70px;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 34px;
+    }
+
+    .section-title h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .content-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .content-card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .content-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .content-card p + p {
+      margin-top: 16px;
+    }
+
+    .content-card a {
+      font-weight: 600;
+    }
+
+    .cta {
+      padding-bottom: 90px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(124,156,255,0.16), rgba(255,255,255,0.06));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+    }
+
+    .cta-box p {
+      margin: 0 auto;
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .cta-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .features,
+      .content-block {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero-card,
+      .card,
+      .content-card,
+      .cta-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">Watermark Remover</div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#benefits">Benefits</a>
+        <a class="btn btn-primary" href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">
+          Visit Website
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Fast, Clean, and Modern Watermark Removal</div>
+          <h1>Remove Unwanted Marks from Images with a Cleaner AI Workflow</h1>
+          <p>
+            Create more polished visuals with a simple and modern experience built for
+            image cleanup. Whether you want to improve shared graphics, refine edited
+            images, or prepare better-looking content for websites and social platforms,
+            this platform helps make the process easier and faster.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">
+              Start Removing
+            </a>
+            <a class="btn btn-secondary" href="#about">
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Why Users Choose This Website</h3>
+          <ul>
+            <li>Modern interface with a clean, minimal design</li>
+            <li>Simple workflow for fast image cleanup</li>
+            <li>Suitable for creators, marketers, stores, and everyday users</li>
+            <li>Built to make visual editing easier and more efficient</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Designed for Easy and Effective Image Cleanup</h2>
+          <p>
+            A polished online experience for users who want cleaner visuals without the
+            complexity of traditional editing software.
+          </p>
+        </div>
+
+        <div class="features">
+          <div class="card">
+            <h3>Cleaner Results</h3>
+            <p>
+              Refine images and remove distracting elements to create visuals that look
+              more polished, professional, and ready to publish.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Simple Workflow</h3>
+            <p>
+              Upload an image, process it quickly, and get a smoother editing experience
+              through a clean and user-friendly interface.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Flexible Use Cases</h3>
+            <p>
+              Useful for product photos, social media graphics, creative assets, blog
+              visuals, personal edits, and content publishing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>About This Website</h2>
+          <p>
+            A modern platform built for users who want a faster, cleaner, and more
+            accessible way to improve images online.
+          </p>
+        </div>
+
+        <div class="content-block">
+          <div class="content-card">
+            <h3>Modern Removal Experience</h3>
+            <p>
+              <a href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">Watermark Remover</a>
+              is designed for people who want a simple and effective way to clean up
+              images online. From quick edits to more polished visual refinements,
+              the platform focuses on speed, ease of use, and a better overall editing
+              experience.
+            </p>
+            <p>
+              If you are looking for a practical
+              <a href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">AI Watermark Remover</a>,
+              this website provides a streamlined solution for creative, personal,
+              and professional image workflows.
+            </p>
+          </div>
+
+          <div class="content-card" id="benefits">
+            <h3>Built for Better Visual Content</h3>
+            <p>
+              Clean visuals are important for websites, online stores, ads, social media,
+              and content publishing. This platform helps users save time while improving
+              image presentation and making graphics look more refined.
+            </p>
+            <p>
+              With a balance of simplicity and modern design, the site offers an easy
+              environment for users who want more efficient image cleanup and better
+              publishing-ready results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Make Your Images Look Cleaner</h2>
+          <p>
+            Improve your visual content with a modern platform built to make image cleanup
+            faster, easier, and more effective.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">
+              Explore Watermark Remover
+            </a>
+            <a class="btn btn-secondary" href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">
+              Visit watermarkremoverai.org
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>© 2026 Watermark Remover. All rights reserved.</div>
+      <div>
+        Website:
+        <a href="https://watermarkremoverai.org/" target="_blank" rel="noopener noreferrer">
+          watermarkremoverai.org
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
